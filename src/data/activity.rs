@@ -3,13 +3,14 @@ use chrono::DurationRound;
 #[cfg(feature = "second-precision")]
 use chrono::Timelike;
 use chrono::{Duration, Local, NaiveDateTime};
+use serde::Serialize;
 use std::fmt;
 use std::str::{Chars, FromStr};
 use thiserror::Error;
 
 use crate::conf;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub struct Activity {
     pub start: NaiveDateTime,
     pub end: Option<NaiveDateTime>,
