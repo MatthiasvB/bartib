@@ -178,6 +178,7 @@ To get started, view the `start` help with `bartib start --help`")
                 .arg(&arg_current_week)
                 .arg(&arg_last_week)
                 .arg(&arg_group)
+                .arg(&arg_format)
                 .arg(
                     Arg::with_name("project")
                         .short("p")
@@ -359,7 +360,8 @@ fn run_subcommand(matches: &ArgMatches, file_name: &str) -> Result<()> {
             let filter = create_filter_for_arguments(sub_m);
             let processors = create_processors_for_arguments(sub_m);
             let do_group_activities = !sub_m.is_present("no_grouping") && filter.date.is_none();
-            bartib::controller::list::list(file_name, filter, do_group_activities, processors)
+            let format = sub_m.value_of("format").unwrap_or("shell").parse::<Format>().unwrap();
+            bartib::controller::list::list(file_name, filter, do_group_activities, processors, format)
         }
         ("report", Some(sub_m)) => {
             let filter = create_filter_for_arguments(sub_m);
